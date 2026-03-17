@@ -45,6 +45,9 @@ const introOverlay = document.getElementById("intro-overlay");
 const navLinks = document.querySelectorAll('.nav a[href^="#"]');
 const orbitPanel = document.querySelector("[data-orbit]");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const narrowViewport = window.matchMedia("(max-width: 760px)");
+const mediumViewport = window.matchMedia("(max-width: 1120px)");
+const coarsePointer = window.matchMedia("(pointer: coarse)");
 
 document.body.classList.add("intro-running");
 
@@ -52,8 +55,14 @@ if (yearNode) {
   yearNode.textContent = new Date().getFullYear();
 }
 
+const getRevealDelay = () => {
+  if (prefersReducedMotion || narrowViewport.matches) return 0;
+  if (mediumViewport.matches) return 40;
+  return 70;
+};
+
 revealElements.forEach((element, index) => {
-  element.style.transitionDelay = `${(index % 4) * 70}ms`;
+  element.style.transitionDelay = `${(index % 4) * getRevealDelay()}ms`;
 });
 
 const setScenario = (key) => {
@@ -160,7 +169,7 @@ const initNavSpy = () => {
 };
 
 const initOrbitMotion = () => {
-  if (!orbitPanel || prefersReducedMotion) return;
+  if (!orbitPanel || prefersReducedMotion || narrowViewport.matches || coarsePointer.matches) return;
 
   const resetOrbit = () => {
     orbitPanel.style.setProperty("--orbit-x", "0px");
@@ -191,8 +200,19 @@ const runIntro = () => {
     return;
   }
 
-  const exitDelay = prefersReducedMotion ? 80 : 1150;
-  const finishDelay = prefersReducedMotion ? 120 : 1850;
+  let exitDelay = 1150;
+  let finishDelay = 1850;
+
+  if (prefersReducedMotion) {
+    exitDelay = 80;
+    finishDelay = 120;
+  } else if (narrowViewport.matches) {
+    exitDelay = 620;
+    finishDelay = 1020;
+  } else if (mediumViewport.matches || coarsePointer.matches) {
+    exitDelay = 880;
+    finishDelay = 1380;
+  }
 
   window.setTimeout(() => {
     introOverlay.classList.add("is-exit");
