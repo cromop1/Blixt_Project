@@ -1335,32 +1335,126 @@ select {
     display: none;
   }
 
-  .topbar-inner,
-  .nav,
-  .hero-actions,
-  .footer-inner {
+  .topbar {
+    position: static;
+    backdrop-filter: none;
+    background: rgba(245, 239, 228, 0.92);
+  }
+
+  .topbar-inner {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 0 16px;
   }
 
   .nav {
-    gap: 12px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav a {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(255, 248, 237, 0.82);
+    border: 1px solid rgba(24, 57, 45, 0.08);
+  }
+
+  .nav a::after {
+    display: none;
   }
 
   .topbar-cta {
-    width: 100%;
+    display: none;
   }
 
   .hero {
-    padding-top: 34px;
+    padding: 26px 0 28px;
+  }
+
+  .hero-grid {
+    gap: 20px;
   }
 
   .hero h1 {
-    max-width: 10ch;
-    font-size: clamp(2.8rem, 13vw, 4.4rem);
+    max-width: 100%;
+    font-size: clamp(2.35rem, 12vw, 3.7rem);
+    line-height: 0.94;
   }
 
-  .hero-stats,
+  .hero-lead {
+    margin-top: 16px;
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .hero-tags {
+    margin-top: 18px;
+    gap: 8px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .hero-tags::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-tags span {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 0.82rem;
+  }
+
+  .hero-actions,
+  .footer-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .stat-card {
+    padding: 14px 12px 15px;
+    border-radius: 18px;
+  }
+
+  .stat-card strong {
+    font-size: clamp(1.6rem, 9vw, 2.1rem);
+  }
+
+  .stat-card span {
+    max-width: none;
+    font-size: 0.73rem;
+    line-height: 1.35;
+  }
+
+  .hero-caption {
+    margin-top: 14px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
   .scenario-metrics,
   .about-notes,
   .problem-grid,
@@ -1376,6 +1470,8 @@ select {
   }
 
   .hero-orbit {
+    display: grid;
+    gap: 12px;
     padding: 0;
     perspective: none;
   }
@@ -1401,9 +1497,27 @@ select {
   }
 
   .belt-track {
-    gap: 14px;
-    animation-duration: 38s;
-    padding-left: 12px;
+    width: 100%;
+    gap: 10px;
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding-left: 0;
+  }
+
+  .belt-track span {
+    gap: 0;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(255, 247, 235, 0.08);
+    border: 1px solid rgba(255, 247, 235, 0.08);
+    letter-spacing: 0.08em;
+    font-size: 0.66rem;
+  }
+
+  .belt-track span::after {
+    display: none;
   }
 
   .core-card {
@@ -1414,6 +1528,17 @@ select {
     max-width: 22rem;
     margin: 0 auto;
     transform: none;
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .core-card h2 {
+    font-size: 2rem;
+  }
+
+  .core-card p {
+    font-size: 0.93rem;
+    line-height: 1.6;
   }
 
   .core-health-row {
@@ -1429,7 +1554,7 @@ select {
     position: static;
     width: 100%;
     max-width: 22rem;
-    margin: 14px auto 0;
+    margin: 0 auto;
     padding: 14px;
     animation: none;
     transform: none !important;
@@ -1451,7 +1576,19 @@ select {
   }
 
   .section {
-    padding: 34px 0 46px;
+    padding: 28px 0 40px;
+  }
+
+  .section-head {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .section h2,
+  .contact-card h2 {
+    max-width: none;
+    font-size: clamp(1.9rem, 9vw, 2.5rem);
+    line-height: 0.98;
   }
 
   .reveal,
@@ -1467,7 +1604,25 @@ select {
   .note-card,
   .scenario-card,
   .contact-card {
-    padding: 22px;
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .problem-card h3,
+  .module-card h3,
+  .flow-card h3,
+  .impact-card h3,
+  .scenario-card h3,
+  .note-card strong {
+    font-size: 1.2rem;
+  }
+
+  .scenario-card {
+    padding: 22px 18px;
+  }
+
+  .scenario-metrics article {
+    padding: 14px;
   }
 
   .whatsapp-fab {
@@ -1477,10 +1632,72 @@ select {
     max-width: calc(100vw - 28px);
     width: auto;
     padding: 12px 14px;
+    border-radius: 16px;
   }
 
   .whatsapp-fab__number {
     font-size: 0.92rem;
+  }
+
+  .section-contact {
+    padding-bottom: 108px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shell {
+    width: min(100vw - 24px, 1180px);
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .brand-copy small {
+    font-size: 0.78rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.15rem, 13vw, 3.15rem);
+  }
+
+  .hero-stats {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 12px 10px;
+  }
+
+  .stat-card span {
+    font-size: 0.68rem;
+  }
+
+  .core-card,
+  .float-card,
+  .scenario-card,
+  .contact-card {
+    max-width: none;
+  }
+
+  .whatsapp-fab {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .whatsapp-fab__badge {
+    font-size: 0.68rem;
+  }
+
+  .whatsapp-fab__number {
+    font-size: 0.86rem;
   }
 }
 
